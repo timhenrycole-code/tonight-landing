@@ -18,6 +18,13 @@
       agent: 'other',
     },
   });
+  // Count every tap through to the app as a tracked event (signup intent).
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href*="one-night-1.emergent.host"]');
+    if (link) {
+      analytics.trackEvent('create_account_clicked', { page: location.pathname });
+    }
+  });
 </script>
 <link rel="canonical" href="https://tonightapp.ca/">
 <meta property="og:type" content="website">
