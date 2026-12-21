@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tonight</title>
+<script>
+(function () {
+var parts = window.location.pathname.split('/').filter(Boolean);
+if (parts.length > 1 && parts[0].toLowerCase() === 'invite') {
+var code = '';
+try { code = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { code = parts.slice(1).join('/'); }
+window.location.replace('https://tonight-app-psi.vercel.app/?invite=' + encodeURIComponent(code));
+}
+})();
+</script>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a href="/">Go to Tonight</a></p>
+</body>
+</html>
