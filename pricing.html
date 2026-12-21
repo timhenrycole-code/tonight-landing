@@ -20,7 +20,7 @@
   });
   // Count every tap through to the app as a tracked event (signup intent).
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="one-night-1.emergent.host"]');
+    const link = e.target.closest('a[href*="tonight-app-psi.vercel.app"]');
     if (link) {
       analytics.trackEvent('create_account_clicked', { page: location.pathname });
     }
@@ -196,7 +196,7 @@
       <p>Cancel in the app, or email <a href="mailto:support@tonightapp.ca">support@tonightapp.ca</a>. No lock-in, no cancellation fee.</p>
 
       <div class="cta-row">
-        <a class="btn" href="https://one-night-1.emergent.host">Create account — meet tonight</a>
+        <a class="btn" href="https://tonight-app-psi.vercel.app">Create account — meet tonight</a>
       </div>
       <p class="fineprint">Free until January 1, 2027, then $9.99/month. Cancel anytime. &middot; 18+ only</p>
 
