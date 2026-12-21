@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tonight</title>
+<script>
+(function () {
+var parts = window.location.pathname.split('/').filter(Boolean);
+var code = '';
+if (parts.length > 1 && parts[0].toLowerCase() === 'invite') {
+try { code = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { code = parts.slice(1).join('/'); }
+}
+if (!code) {
+var params = new URLSearchParams(window.location.search);
+code = params.get('invite') || params.get('code') || '';
+}
+var target = 'https://tonight-app-psi.vercel.app/';
+if (code) target += '?invite=' + encodeURIComponent(code);
+window.location.replace(target);
+})();
+</script>
+</head>
+<body>
+<p>Redirecting to Tonight&hellip; <a href="https://tonight-app-psi.vercel.app/">Continue</a></p>
+</body>
+</html>
