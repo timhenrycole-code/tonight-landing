@@ -1,0 +1,19 @@
+# Tonight
+
+> Official information about Tonight, a same-night dating app for adults to match and make plans to meet at a public place nearby.
+
+Tonight helps people find someone who is free that evening, chat after matching, and arrange a simple in-person meetup. The service is for adults 18 and older; first meetings should be in public.
+
+## Core Content
+
+- [How Tonight works](https://tonightapp.ca/#how) — Create a profile, swipe and match with people nearby, chat, and choose a bar and time to meet.
+- [Safety guidelines](https://tonightapp.ca/safety.html) — Guidance on age requirements, meeting in public, and blocking or reporting users.
+- [Pricing](https://tonightapp.ca/pricing.html) — Subscription pricing and cancellation information.
+
+## Get Started
+
+- [Create an account](https://tonight-app-psi.vercel.app) — Sign up to use Tonight and meet someone that evening.
+
+## Optional
+
+- [Tonight homepage](https://tonightapp.ca/) — Overview of the app, its features, and same-night dating approach.
