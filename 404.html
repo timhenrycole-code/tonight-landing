@@ -1,23 +1,128 @@
-<!doctype html>
-<html lang="en-CA">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tonight</title>
+<meta name="description" content="Tonight — the same-night meetup app. Real people, selfie-verified, public places only. 18+.">
 <script>
 (function () {
-var parts = window.location.pathname.split('/').filter(Boolean);
-if (parts.length > 1 && parts[0].toLowerCase() === 'invite') {
-var code = '';
-try { code = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { code = parts.slice(1).join('/'); }
-window.location.replace('https://tonight-app-psi.vercel.app/?invite=' + encodeURIComponent(code));
-}
+  var parts = window.location.pathname.split('/').filter(Boolean);
+  if (parts.length > 1 && parts[0].toLowerCase() === 'invite') {
+    var code = '';
+    try { code = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { code = parts.slice(1).join('/'); }
+    window.location.replace('https://tonight-app-psi.vercel.app/?invite=' + encodeURIComponent(code));
+  }
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<style>
+  :root{--bg:#0a0a0a;--card:#1a1a1a;--text:#fff;--muted:#a3a3a3;--red:#e63946;--border:#262626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  header{position:sticky;top:0;background:rgba(10,10,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:16px 24px}
+  .wordmark{font-size:1.5rem;font-weight:900;letter-spacing:.08em;text-decoration:none}.wordmark span{color:var(--red)}
+  .navlinks{display:flex;gap:22px;color:var(--muted);font-weight:600}.navlinks a{text-decoration:none}.navlinks a:hover{color:#fff}
+  main{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.25em;font-size:.85rem;text-transform:uppercase;margin-bottom:16px}
+  h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+  .meta{color:var(--muted);margin-bottom:40px}
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin:32px 0}
+  .toc h2{margin:0 0 12px;font-size:1.1rem}
+  .toc ul{margin:0;padding-left:20px}.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:#fff}
+  article h2{font-size:1.7rem;font-weight:800;line-height:1.25;margin:40px 0 16px}
+  article h3{font-size:1.25rem;font-weight:700;margin:28px 0 10px}
+  article p{margin:0 0 18px;color:#e5e5e5}
+  article ul,article ol{margin:0 0 18px;padding-left:24px;color:#e5e5e5}
+  article li{margin-bottom:8px}
+  article a{color:var(--red);text-decoration:underline}
+  article blockquote{border-left:3px solid var(--red);padding-left:18px;margin:24px 0;color:var(--muted)}
+  article table{width:100%;border-collapse:collapse;margin:24px 0}
+  article th,article td{border:1px solid var(--border);padding:10px 12px;text-align:left}
+  article code{background:var(--card);padding:2px 6px;border-radius:6px}
+  .empty{color:var(--muted)}
+  footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:32px 24px}
+  footer a{color:#fff;font-weight:700}
+</style>
 </head>
 <body>
-<h1>Page not found</h1>
-<p><a href="/">Go to Tonight</a></p>
+<header><nav>
+  <a class="wordmark" href="/">TO<span>NIGHT</span></a>
+  <div class="navlinks"><a href="/">Home</a><a href="/blog">Blog</a><a href="/pricing.html">Pricing</a></div>
+</nav></header>
+<main id="main"><p class="empty">Loading…</p></main>
+<footer>Less someday. More <a href="/">Tonight</a>. 18+</footer>
+<script>
+const KEY='hck_lv_9693bc9c361fda9a29d8bc55';
+const API='https://api.heycatch.ai/v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}};
+function setMeta(name,content,attr='name'){
+  let m=document.querySelector(`meta[${attr}="${name}"]`);
+  if(!m){m=document.createElement('meta');m.setAttribute(attr,name);document.head.appendChild(m);}
+  m.setAttribute('content',content);
+}
+async function load(){
+  const main=document.getElementById('main');
+  const m=location.pathname.match(/^\/blog\/([^\/]+)\/?$/);
+  if(!m){
+    document.title='Page not found — Tonight';
+    main.innerHTML='<p class="eyebrow">Tonight</p><h1>Page not found</h1><p class="empty">That page doesn\'t exist. <a href="/" style="color:var(--red)">Go home</a> or read the <a href="/blog" style="color:var(--red)">blog</a>.</p>';
+    return;
+  }
+  const slug=decodeURIComponent(m[1]);
+  try{
+    const r=await fetch(`${API}/articles/${encodeURIComponent(slug)}?key=${KEY}`);
+    if(r.status===404) throw new Error('404');
+    if(!r.ok) throw new Error(r.status);
+    const {article:a}=await r.json();
+    const canonical=`https://tonightapp.ca/blog/${encodeURIComponent(a.slug)}`;
+    document.title=a.title+' — Tonight';
+    setMeta('description',a.meta_description||'');
+    setMeta('og:title',a.title,'property');
+    setMeta('og:description',a.meta_description||'','property');
+    setMeta('og:type','article','property');
+    setMeta('twitter:description',a.meta_description||'');
+    let link=document.querySelector('link[rel="canonical"]');
+    if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link);}
+    link.href=canonical;
+    if(a.jsonLd&&Object.keys(a.jsonLd).length){
+      const ld={...a.jsonLd};
+      if(!ld.url){ld.url=canonical;ld.mainEntityOfPage=canonical;}
+      const s=document.createElement('script');s.type='application/ld+json';
+      s.textContent=JSON.stringify(ld).replace(/</g,'\\u003c');
+      document.head.appendChild(s);
+    }
+    const clean=DOMPurify.sanitize(a.content_html||'',{
+      ALLOWED_TAGS:['h2','h3','h4','p','ul','ol','li','table','thead','tbody','tr','th','td','blockquote','a','strong','em','code','br','hr'],
+      ALLOWED_ATTR:['href','id']
+    });
+    const tmp=document.createElement('div');tmp.innerHTML=clean;
+    const heads=[...tmp.querySelectorAll('h2[id]')].filter(h=>h.id!=='faq');
+    let toc='';
+    if(heads.length){
+      toc=`<div class="toc"><h2>Table of contents</h2><ul>${heads.map(h=>`<li><a href="#${esc(h.id)}">${esc(h.textContent)}</a></li>`).join('')}</ul></div>`;
+    }
+    // Insert TOC after Key takeaways list if present, else above content
+    let html=clean;
+    const kt=tmp.querySelector('h2');
+    if(toc&&kt&&kt.textContent.trim().toLowerCase()==='key takeaways'){
+      const list=kt.nextElementSibling;
+      if(list&&(list.tagName==='UL'||list.tagName==='OL')){
+        list.insertAdjacentHTML('afterend',toc);
+        html=tmp.innerHTML;
+      } else html=toc+clean;
+    } else if(toc) html=toc+clean;
+    const rtl=['ar','he','fa','ur'].includes(a.language);
+    main.innerHTML=`<p class="eyebrow">Tonight Blog</p><h1>${esc(a.title)}</h1><p class="meta">${esc(fmt(a.published))} · ${esc(a.read_time)} min read</p><article ${a.language&&a.language!=='en'?`lang="${esc(a.language)}"`:''} ${rtl?'dir="rtl"':''}>${html}</article>`;
+  }catch(e){
+    document.title='Page not found — Tonight';
+    main.innerHTML='<p class="eyebrow">Tonight</p><h1>Page not found</h1><p class="empty">That article doesn\'t exist. <a href="/blog" style="color:var(--red)">Back to the blog</a>.</p>';
+  }
+}
+load();
+</script>
 </body>
 </html>
